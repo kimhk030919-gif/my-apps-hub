@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>내 앱 모음</title>
+<meta name="description" content="국내·해외 여행 꿀팁, 오늘의 운세, 로또 번호, 운동 뽑기까지 직접 만든 작은 앱 모음이에요. 로그인 없이 무료.">
+<style>
+  :root { --ink:#1d2433; --mut:#6b7587; --line:#e6e9f0; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html, body { margin:0; }
+  body { background:linear-gradient(180deg,#f4f1ff 0%,#eef6ff 55%,#fff8ee 100%); color:var(--ink); font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif; line-height:1.5; min-height:100vh; }
+  .wrap { max-width:520px; margin:0 auto; padding:34px 18px 40px; }
+  header { text-align:center; margin-bottom:24px; }
+  header .logo { font-size:2.4rem; }
+  h1 { margin:6px 0 4px; font-size:1.7rem; letter-spacing:-.02em; }
+  header p { margin:0; color:var(--mut); font-size:.92rem; }
+  .sec { margin:22px 4px 10px; font-size:.78rem; font-weight:700; letter-spacing:.12em; color:var(--mut); }
+  a.app { display:flex; gap:14px; align-items:center; padding:16px; margin-bottom:12px; border-radius:18px; text-decoration:none; color:inherit; background:#fff; border:1px solid var(--line); box-shadow:0 4px 14px rgba(40,50,90,.06); transition:transform .15s, box-shadow .15s; }
+  a.app:hover, a.app:focus-visible { transform:translateY(-2px); box-shadow:0 10px 24px rgba(40,50,90,.12); outline:none; }
+  .ic { flex:none; width:58px; height:58px; border-radius:16px; display:flex; align-items:center; justify-content:center; font-size:1.9rem; }
+  .tx { flex:1; min-width:0; } .tx b { display:block; font-size:1.05rem; } .tx span { display:block; font-size:.84rem; color:var(--mut); margin-top:2px; }
+  .go { flex:none; color:#a2abbd; font-size:1.3rem; }
+  .k .ic { background:linear-gradient(135deg,#2b2f3a,#0e1013); color:#e6cb8f; } .t .ic { background:linear-gradient(135deg,#bfe3ff,#7fb8f5); }
+  .h .ic { background:linear-gradient(135deg,#ffe3c2,#f0b58a); } .l .ic { background:linear-gradient(135deg,#fff1b8,#f3cf5a); } .w .ic { background:linear-gradient(135deg,#ffd0e4,#f58db8); }
+  .copy { width:100%; margin-top:8px; padding:13px; border:1.5px dashed #b9c1d3; border-radius:14px; background:rgba(255,255,255,.6); font:inherit; font-size:.9rem; color:var(--mut); cursor:pointer; }
+  footer { text-align:center; margin-top:22px; font-size:.75rem; color:#8a93a5; line-height:1.7; }
+  #toast { position:fixed; left:50%; bottom:28px; transform:translateX(-50%) translateY(20px); background:#1d2433; color:#fff; padding:10px 18px; border-radius:999px; font-size:.85rem; opacity:0; pointer-events:none; transition:.25s; }
+  #toast.on { opacity:1; transform:translateX(-50%); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">🧺</div>
+    <h1>내 앱 모음</h1>
+    <p>직접 만든 작은 앱들이에요. 로그인 없이 바로 쓸 수 있어요.</p>
+  </header>
+
+  <div class="sec">여행</div>
+  <a class="app k" href="https://korea-travel-tip.vercel.app" target="_blank" rel="noopener"><div class="ic">🏯</div><div class="tx"><b>고운길</b><span>국내여행 꿀팁 · 지역별 명소 · 맛집·카페 안내</span></div><div class="go">›</div></a>
+  <a class="app t" href="https://travel-tip-passport.vercel.app" target="_blank" rel="noopener"><div class="ic">✈️</div><div class="tx"><b>꿀팁여권</b><span>해외여행 꿀팁 · 시차·환율·콘센트 · 나라별 명소</span></div><div class="go">›</div></a>
+
+  <div class="sec">행운 · 재미</div>
+  <a class="app h" href="https://haeng-un-dang.vercel.app" target="_blank" rel="noopener"><div class="ic">🏮</div><div class="tx"><b>행운당</b><span>오늘의 운세와 행운 번호 · 한옥 느낌</span></div><div class="go">›</div></a>
+  <a class="app l" href="https://lucky-lotto-beige.vercel.app" target="_blank" rel="noopener"><div class="ic">🍀</div><div class="tx"><b>행운로또</b><span>원터치 번호 6개 · 황금 행운공과 네잎클로버</span></div><div class="go">›</div></a>
+  <a class="app w" href="https://workout-gacha-three.vercel.app" target="_blank" rel="noopener"><div class="ic">🎰</div><div class="tx"><b>오늘의 운동 뽑기</b><span>도트 캡슐 뽑기 기계로 오늘 할 운동 정하기</span></div><div class="go">›</div></a>
+
+  <button class="copy" id="copy">🔗 이 페이지 링크 복사하기</button>
+  <footer>재미로 보는 운세와 번호는 실제 결과를 보장하지 않아요.<br>여행 정보는 바뀔 수 있으니 공식 안내를 확인하세요.</footer>
+</div>
+<div id="toast" role="status"></div>
+<script>
+  const toast = m => { const t = document.getElementById("toast"); t.textContent = m; t.classList.add("on"); setTimeout(() => t.classList.remove("on"), 1800); };
+  document.getElementById("copy").onclick = async () => {
+    try { await navigator.clipboard.writeText(location.href); toast("링크를 복사했어요"); }
+    catch (e) { window.prompt("아래 링크를 복사하세요", location.href); }
+  };
+</script>
+</body>
+</html>
